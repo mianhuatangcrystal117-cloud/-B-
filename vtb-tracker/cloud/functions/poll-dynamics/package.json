@@ -1,0 +1,16 @@
+{
+  "name": "poll-dynamics",
+  "version": "1.0.0",
+  "description": "定时轮询VTB动态",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  },
+  "triggers": [
+    {
+      "name": "timer",
+      "type": "timer",
+      "config": "0 */5 * * * * *"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+<view class="container">
+  <!-- 选择模式 -->
+  <view wx:if="{{selectMode}}" class="select-mode">
+    <view class="select-header">
+      <text class="select-title">选择要添加的VTB ({{candidateList.length}}人)</text>
+      <view class="select-actions">
+        <text class="select-action" bindtap="onSelectAll">全选</text>
+        <text class="select-action" bindtap="onDeselectAll">全不选</text>
+      </view>
+    </view>
+
+    <scroll-view scroll-y class="select-list">
+      <view class="select-item" wx:for="{{candidateList}}" wx:key="mid"
+        bindtap="onToggleSelect" data-idx="{{index}}">
+        <view class="checkbox {{item.selected ? 'checked' : ''}}">
+          <text wx:if="{{item.selected}}">✓</text>
+        </view>
+        <image class="select-avatar" src="{{item.face}}" mode="aspectFill" />
+        <view class="select-info">
+          <text class="select-name">{{item.uname}}</text>
+          <text class="select-sign" wx:if="{{item.sign}}">{{item.sign}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="select-bottom">
+      <button class="btn-outline" bindtap="onCancelSelect">取消</button>
+      <button class="btn-primary" bindtap="onConfirmSelect">确认添加</button>
+    </view>
+  </view>
+
+  <!-- 正常模式 -->
+  <view wx:else>
+    <!-- 顶部操作栏 -->
+    <view class="action-bar flex-row flex-between">
+      <button class="btn-primary action-btn" bindtap="onSyncFollows" loading="{{loading}}">
+        {{syncProgress || '同步关注列表'}}
+      </button>
+      <button class="btn-outline action-btn" bindtap="goToSearch">
+        手动添加
+      </button>
+      <button class="btn-outline btn-danger action-btn" bindtap="onClearAll" wx:if="{{vtbList.length > 0}}">
+        清空
+      </button>
+    </view>
+    <view class="sub-action-bar" wx:if="{{vtbList.length > 0}}">
+      <text class="sub-action-link" bindtap="onSyncRoomIds">补全直播间信息</text>
+      <text class="sub-action-divider">|</text>
+      <text class="sub-action-link" bindtap="onSyncRoomIdsForce">强制刷新全部</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{vtbList.length === 0 && !loading}}">
+      <text class="icon">🎭</text>
+      <text class="text">还没有关注任何虚拟主播</text>
+      <view class="empty-actions">
+        <button class="btn-primary" bindtap="onSyncFollows">从B站同步</button>
+        <button class="btn-outline" bindtap="goToSearch" style="margin-top: 20rpx;">手动搜索添加</button>
+      </view>
+    </view>
+
+    <!-- VTB列表 -->
+    <view class="vtb-list" wx:if="{{vtbList.length > 0}}">
+      <view class="vtb-item card" wx:for="{{vtbList}}" wx:key="biliUid">
+        <view class="flex-row flex-center" bindtap="onVtbTap" data-vtb="{{item}}">
+          <view class="avatar-wrapper">
+            <image class="avatar" src="{{item.face}}" mode="aspectFill" />
+            <view class="live-dot" wx:if="{{item.isLive}}"></view>
+          </view>
+          <view class="vtb-info flex-1">
+            <text class="vtb-name">{{item.name}}</text>
+            <text class="vtb-uid">UID: {{item.biliUid}}</text>
+            <text class="vtb-area" wx:if="{{item.areaName}}">{{item.areaName}}</text>
+          </view>
+          <view class="vtb-actions">
+            <text class="live-badge" wx:if="{{item.isLive}}">直播中</text>
+            <text class="delete-btn" catchtap="onRemoveVtb" data-vtb="{{item}}">✕</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部提示 -->
+    <view class="footer-tip" wx:if="{{vtbList.length > 0}}">
+      <text>共关注 {{vtbList.length}} 位虚拟主播</text>
+    </view>
+  </view>
+</view>

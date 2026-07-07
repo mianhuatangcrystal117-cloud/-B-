@@ -1,0 +1,9 @@
+{
+  "name": "user-manage",
+  "version": "1.0.0",
+  "description": "用户管理操作",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,45 @@
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <view class="search-input-wrapper">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索B站虚拟主播" value="{{keyword}}"
+        bindinput="onInput" bindconfirm="onSearch" focus="true" />
+      <text class="clear-btn" wx:if="{{keyword}}" bindtap="onClear">✕</text>
+    </view>
+    <button class="search-btn" bindtap="onSearch">搜索</button>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>搜索中...</text>
+  </view>
+
+  <!-- 空结果 -->
+  <view class="empty-state" wx:if="{{searched && !loading && searchResults.length === 0}}">
+    <text class="icon">🔍</text>
+    <text class="text">未找到相关虚拟主播</text>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="result-list" wx:if="{{searchResults.length > 0}}">
+    <view class="result-item card" wx:for="{{searchResults}}" wx:key="mid">
+      <view class="flex-row flex-center">
+        <image class="avatar" src="{{item.face}}" mode="aspectFill" />
+        <view class="user-info">
+          <text class="user-name">{{item.uname}}</text>
+          <text class="user-sign ellipsis" wx:if="{{item.sign}}">{{item.sign}}</text>
+          <view class="user-stats">
+            <text class="stat">粉丝: {{item.fans}}</text>
+            <text class="stat">视频: {{item.videos}}</text>
+          </view>
+        </view>
+        <button class="add-btn {{item.isFollow ? 'added' : ''}}"
+          bindtap="onAddVtb" data-user="{{item}}"
+          disabled="{{item.isFollow}}">
+          {{item.isFollow ? '已添加' : '添加'}}
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

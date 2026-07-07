@@ -1,0 +1,16 @@
+{
+  "name": "update-live-cache",
+  "version": "1.0.0",
+  "description": "定时更新直播状态缓存",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  },
+  "triggers": [
+    {
+      "name": "timer",
+      "type": "timer",
+      "config": "0 */2 * * * * *"
+    }
+  ]
+}

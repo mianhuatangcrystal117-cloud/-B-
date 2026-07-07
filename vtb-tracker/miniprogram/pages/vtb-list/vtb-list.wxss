@@ -1,0 +1,244 @@
+.action-bar {
+  margin-bottom: 10rpx;
+  padding: 0 10rpx;
+  gap: 16rpx;
+}
+
+.action-btn {
+  flex: 1;
+  font-size: 26rpx;
+  padding: 16rpx 0;
+  margin: 0;
+}
+
+.sub-action-bar {
+  text-align: right;
+  padding: 0 20rpx 20rpx;
+}
+
+.sub-action-link {
+  font-size: 24rpx;
+  color: #FB7299;
+}
+
+.sub-action-divider {
+  margin: 0 16rpx;
+  color: #ddd;
+}
+
+.btn-danger {
+  color: #ff4757;
+  border-color: #ff4757;
+}
+
+.vtb-item {
+  margin-bottom: 16rpx;
+}
+
+.avatar-wrapper {
+  position: relative;
+}
+
+.live-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20rpx;
+  height: 20rpx;
+  background: #ff4757;
+  border-radius: 50%;
+  border: 4rpx solid #fff;
+}
+
+.vtb-info {
+  margin-left: 20rpx;
+}
+
+.vtb-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  display: block;
+}
+
+.vtb-uid {
+  font-size: 22rpx;
+  color: #999;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.vtb-area {
+  font-size: 20rpx;
+  color: #FB7299;
+  background: #fff0f5;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  display: inline-block;
+  margin-top: 6rpx;
+}
+
+.vtb-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.live-badge {
+  background: #ff4757;
+  color: #fff;
+  font-size: 20rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.delete-btn {
+  color: #999;
+  font-size: 32rpx;
+  padding: 10rpx;
+}
+
+.empty-actions {
+  margin-top: 30rpx;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-actions .btn-primary,
+.empty-actions .btn-outline {
+  width: 400rpx;
+}
+
+.footer-tip {
+  text-align: center;
+  padding: 30rpx;
+  color: #999;
+  font-size: 24rpx;
+}
+
+/* 选择模式 */
+.select-mode {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #f6f6f6;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+.select-header {
+  padding: 20rpx 30rpx;
+  background: #fff;
+  border-bottom: 1rpx solid #eee;
+  flex-shrink: 0;
+}
+
+.select-list {
+  flex: 1;
+  padding: 20rpx;
+  overflow-y: auto;
+}
+
+.select-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.select-actions {
+  display: flex;
+  gap: 30rpx;
+}
+
+.select-action {
+  font-size: 26rpx;
+  color: #FB7299;
+}
+
+.select-list {
+  flex: 1;
+  padding: 20rpx;
+}
+
+.select-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.checkbox {
+  width: 44rpx;
+  height: 44rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 28rpx;
+  color: #fff;
+}
+
+.checkbox.checked {
+  background: #FB7299;
+  border-color: #FB7299;
+}
+
+.select-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-left: 16rpx;
+}
+
+.select-info {
+  margin-left: 16rpx;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.select-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select-sign {
+  font-size: 22rpx;
+  color: #999;
+  display: block;
+  margin-top: 4rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select-bottom {
+  display: flex;
+  gap: 16rpx;
+  padding: 8rpx 80rpx;
+  padding-bottom: calc(60rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1rpx solid #eee;
+  flex-shrink: 0;
+}
+
+.select-bottom .btn-outline,
+.select-bottom .btn-primary {
+  flex: 1;
+  font-size: 26rpx;
+  padding: 8rpx 0;
+  border-radius: 40rpx;
+}

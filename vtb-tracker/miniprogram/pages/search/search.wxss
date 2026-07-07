@@ -1,0 +1,115 @@
+.search-bar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+  gap: 16rpx;
+}
+
+.search-input-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 40rpx;
+  padding: 16rpx 24rpx;
+}
+
+.search-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.clear-btn {
+  color: #999;
+  font-size: 28rpx;
+  padding: 8rpx;
+}
+
+.search-btn {
+  background: #FB7299;
+  color: #fff;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  padding: 16rpx 32rpx;
+  border: none;
+  flex-shrink: 0;
+}
+
+.search-btn::after {
+  border: none;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 60rpx;
+  color: #999;
+}
+
+.result-item {
+  margin-bottom: 16rpx;
+  overflow: hidden;
+}
+
+.user-info {
+  margin-left: 20rpx;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.user-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-sign {
+  font-size: 24rpx;
+  color: #666;
+  display: block;
+  margin-top: 4rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.user-stats {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 8rpx;
+}
+
+.stat {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.add-btn {
+  background: #FB7299;
+  color: #fff;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  padding: 12rpx 28rpx;
+  border: none;
+  flex-shrink: 0;
+  min-width: 100rpx;
+  margin-left: 16rpx;
+}
+
+.add-btn::after {
+  border: none;
+}
+
+.add-btn.added {
+  background: #ccc;
+  color: #fff;
+}

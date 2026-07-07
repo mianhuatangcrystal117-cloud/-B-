@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/vtb-list/vtb-list",
+    "pages/vtb-detail/vtb-detail",
+    "pages/live-monitor/live-monitor",
+    "pages/settings/settings",
+    "pages/auth/auth",
+    "pages/search/search"
+  ],
+  "window": {
+    "backgroundColor": "#F6F6F6",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FB7299",
+    "navigationBarTitleText": "VTB动态追踪",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FB7299",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "动态",
+        "iconPath": "images/tab-dynamic.png",
+        "selectedIconPath": "images/tab-dynamic-active.png"
+      },
+      {
+        "pagePath": "pages/vtb-list/vtb-list",
+        "text": "关注",
+        "iconPath": "images/tab-follow.png",
+        "selectedIconPath": "images/tab-follow-active.png"
+      },
+      {
+        "pagePath": "pages/live-monitor/live-monitor",
+        "text": "直播",
+        "iconPath": "images/tab-live.png",
+        "selectedIconPath": "images/tab-live-active.png"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "设置",
+        "iconPath": "images/tab-settings.png",
+        "selectedIconPath": "images/tab-settings-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "cloud": true
+}

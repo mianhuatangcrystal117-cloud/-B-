@@ -1,0 +1,207 @@
+<view class="container">
+  <!-- 顶部Tab栏 -->
+  <view class="top-tabs" wx:if="{{vtbList.length > 0}}">
+    <view class="tab-item {{tabMode === 'all' ? 'active' : ''}}" bindtap="onTabChange" data-mode="all">
+      <text>全部</text>
+    </view>
+    <view class="tab-item {{tabMode === 'single' ? 'active' : ''}}" bindtap="onTabChange" data-mode="single">
+      <text>单人</text>
+    </view>
+  </view>
+
+  <!-- 直播中横幅 -->
+  <view class="live-banner" wx:if="{{liveVtbs.length > 0}}" bindtap="goToLive">
+    <view class="live-dot"></view>
+    <text class="live-text">{{liveVtbs.length}} 位正在直播</text>
+    <text class="live-arrow">›</text>
+  </view>
+
+  <!-- 单人模式：VTB选择器 -->
+  <view class="vtb-selector card" bindtap="onVtbTap" wx:if="{{tabMode === 'single' && currentVtb}}">
+    <view class="flex-row flex-center">
+      <image class="avatar" src="{{currentVtb.face}}" mode="aspectFill" />
+      <view class="flex-1 vtb-selector-info">
+        <text class="vtb-name">{{currentVtb.name}}</text>
+        <text class="vtb-desc">点击切换</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{vtbList.length === 0}}">
+    <image class="empty-icon" src="/images/tab-dynamic.png" mode="aspectFit" />
+    <text class="empty-title">还没有关注虚拟主播</text>
+    <text class="empty-desc">搜索添加或从B站同步关注列表</text>
+    <view class="empty-actions">
+      <button class="btn-primary" bindtap="goToSearch">搜索添加</button>
+    </view>
+  </view>
+
+  <!-- 错误状态 -->
+  <view class="error-state" wx:if="{{error}}" bindtap="onRetry">
+    <text class="error-icon">!</text>
+    <text class="error-text">{{error}}</text>
+    <text class="error-hint">点击重试</text>
+  </view>
+
+  <!-- 动态列表 -->
+  <view class="dynamic-list" wx:if="{{vtbList.length > 0}}">
+    <!-- 单条动态 -->
+    <view class="dynamic-card" wx:for="{{dynamics}}" wx:key="id">
+
+      <!-- 头部：作者 -->
+      <view class="dyn-header" bindtap="onAuthorTap" data-mid="{{item.authorMid}}">
+        <image class="dyn-avatar" src="{{item.authorFace}}" mode="aspectFill" />
+        <view class="dyn-author">
+          <text class="dyn-name">{{item.authorName}}</text>
+          <text class="dyn-time">{{item.pubTime}}</text>
+        </view>
+        <text class="pinned-tag" wx:if="{{item.isPinned}}">置顶</text>
+        <text class="dyn-type-tag" wx:if="{{item.type === 'video'}}">视频</text>
+        <text class="dyn-type-tag live" wx:if="{{item.type === 'live'}}">直播</text>
+        <text class="dyn-type-tag article" wx:if="{{item.type === 'article'}}">专栏</text>
+      </view>
+
+      <!-- 话题标签 -->
+      <view class="dyn-topic" wx:if="{{item.topic}}">
+        <text class="topic-tag">#{{item.topic}}#</text>
+      </view>
+
+      <!-- 文字内容 -->
+      <view class="dyn-text-wrap" wx:if="{{item.text}}" bindtap="onDynamicTap" data-dynamic="{{item}}">
+        <text class="dyn-text">{{item.text}}</text>
+      </view>
+
+      <!-- 转发内容 -->
+      <view class="dyn-forward" wx:if="{{item.forward}}">
+        <view class="forward-header">
+          <text class="forward-author">@{{item.forward.authorName}}</text>
+        </view>
+        <text class="forward-text">{{item.forward.text}}</text>
+      </view>
+
+      <!-- 图片网格 -->
+      <view class="dyn-images grid-{{item.imageGridType}}" wx:if="{{item.imageGridType !== 'none'}}">
+        <block wx:if="{{item.imageGridType === 'single'}}">
+          <image class="img-single" src="{{item.images[0].src}}" mode="widthFix"
+            bindtap="onImageTap" data-src="{{item.images[0].src}}" data-urls="{{item.images}}" />
+        </block>
+        <block wx:elif="{{item.imageGridType === 'double'}}">
+          <image wx:for="{{item.images}}" wx:for-item="img" wx:key="src" class="img-double"
+            src="{{img.src}}" mode="aspectFill"
+            bindtap="onImageTap" data-src="{{img.src}}" data-urls="{{item.images}}" />
+        </block>
+        <block wx:else>
+          <image wx:for="{{item.images}}" wx:for-item="img" wx:key="src" class="img-grid"
+            src="{{img.src}}" mode="aspectFill"
+            bindtap="onImageTap" data-src="{{img.src}}" data-urls="{{item.images}}" />
+        </block>
+      </view>
+
+      <!-- 视频卡片 -->
+      <view class="dyn-video" wx:if="{{item.video}}" bindtap="onVideoTap" data-bvid="{{item.video.bvid}}">
+        <view class="video-cover-wrap">
+          <image class="video-cover" src="{{item.video.cover}}" mode="aspectFill" />
+          <view class="video-duration">{{item.video.duration}}</view>
+          <view class="video-play-icon">▶</view>
+        </view>
+        <view class="video-meta">
+          <text class="video-title ellipsis-2">{{item.video.title}}</text>
+          <view class="video-stats">
+            <text wx:if="{{item.video.play}}">{{item.video.play}}播放</text>
+            <text wx:if="{{item.video.danmaku}}">{{item.video.danmaku}}弹幕</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 直播卡片 -->
+      <block wx:if="{{item.liveInfo}}">
+        <!-- 直播中 -->
+        <view class="dyn-live" wx:if="{{item.isLiveNow}}" bindtap="onLiveTap" data-roomid="{{item.liveInfo.roomId}}">
+          <view class="live-cover-wrap">
+            <image class="live-cover" src="{{item.liveInfo.cover}}" mode="aspectFill" />
+            <view class="live-badge-wrap">
+              <view class="live-badge-dot"></view>
+              <text class="live-badge-text">直播中</text>
+            </view>
+            <view class="live-online">{{item.liveInfo.online}}人观看</view>
+          </view>
+          <view class="live-meta">
+            <text class="live-title ellipsis">{{item.liveInfo.title}}</text>
+            <text class="live-area" wx:if="{{item.liveInfo.areaName}}">{{item.liveInfo.areaName}}</text>
+          </view>
+        </view>
+        <!-- 直播已结束 -->
+        <view class="dyn-live ended" wx:else>
+          <view class="live-ended-wrap">
+            <text class="live-ended-icon">📺</text>
+            <text class="live-ended-text">直播已结束</text>
+          </view>
+        </view>
+      </block>
+
+      <!-- 底部互动数据 -->
+      <view class="dyn-footer" wx:if="{{item.like || item.comment || item.repost}}">
+        <view class="dyn-stat" wx:if="{{item.like}}">
+          <text class="stat-icon">♡</text>
+          <text class="stat-num">{{item.like}}</text>
+        </view>
+        <view class="dyn-stat" wx:if="{{item.comment}}">
+          <text class="stat-icon">💬</text>
+          <text class="stat-num">{{item.comment}}</text>
+        </view>
+        <view class="dyn-stat" wx:if="{{item.repost}}">
+          <text class="stat-icon">↗</text>
+          <text class="stat-num">{{item.repost}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="loading-more" wx:if="{{loading}}">
+      <view class="loading-spinner"></view>
+      <text>加载中...</text>
+    </view>
+
+    <view class="no-more" wx:if="{{!hasMore && dynamics.length > 0 && !loading}}">
+      <text>— 没有更多了 —</text>
+    </view>
+
+    <!-- 首次加载骨架屏 -->
+    <view class="skeleton" wx:if="{{loading && dynamics.length === 0}}">
+      <view class="skeleton-card" wx:for="{{[1,2,3]}}" wx:key="*this">
+        <view class="skeleton-header">
+          <view class="skeleton-avatar"></view>
+          <view class="skeleton-lines">
+            <view class="skeleton-line w120"></view>
+            <view class="skeleton-line w80"></view>
+          </view>
+        </view>
+        <view class="skeleton-body">
+          <view class="skeleton-line full"></view>
+          <view class="skeleton-line w60"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- VTB选择弹窗 -->
+  <view class="vtb-picker-mask" wx:if="{{showVtbPicker}}" bindtap="onVtbPickerClose">
+    <view class="vtb-picker" catchtap="">
+      <view class="picker-header">
+        <text class="picker-title">选择虚拟主播</text>
+        <text class="picker-close" bindtap="onVtbPickerClose">✕</text>
+      </view>
+      <scroll-view scroll-y class="picker-list">
+        <view class="picker-item flex-row flex-center"
+          wx:for="{{vtbList}}" wx:key="biliUid"
+          bindtap="onVtbSelect" data-vtb="{{item}}">
+          <image class="avatar avatar-sm" src="{{item.face}}" mode="aspectFill" />
+          <text class="picker-name flex-1">{{item.name}}</text>
+          <text class="picker-check" wx:if="{{currentVtb.biliUid === item.biliUid}}">✓</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

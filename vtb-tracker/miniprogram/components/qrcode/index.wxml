@@ -1,0 +1,1 @@
+<image class="qrcode-img" src="{{qrImageUrl}}" mode="aspectFit" wx:if="{{qrImageUrl}}" />

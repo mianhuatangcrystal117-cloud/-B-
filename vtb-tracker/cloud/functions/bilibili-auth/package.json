@@ -1,0 +1,9 @@
+{
+  "name": "bilibili-auth",
+  "version": "1.0.0",
+  "description": "B站账号授权登录",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

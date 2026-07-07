@@ -1,0 +1,85 @@
+<wxs src="./filters.wxs" module="f" />
+<view class="container">
+  <!-- 顶部统计 -->
+  <view class="stats-bar card">
+    <view class="stat-item">
+      <text class="stat-num">{{liveList.length}}</text>
+      <text class="stat-label">监控中</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-num live-count">{{f.countLive(liveList)}}</text>
+      <text class="stat-label">直播中</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{liveList.length === 0 && !loading}}">
+    <text class="icon">📡</text>
+    <text class="text">还没有监控任何虚拟主播</text>
+    <button class="btn-primary" style="margin-top: 30rpx;" bindtap="goToSearch">去添加</button>
+  </view>
+
+  <!-- 直播列表 -->
+  <view class="live-list" wx:if="{{liveList.length > 0}}">
+    <!-- 直播中 -->
+    <view class="section-header" wx:if="{{f.hasLive(liveList)}}">
+      <text class="section-title">🔴 直播中</text>
+    </view>
+    <view class="live-item card" wx:for="{{liveList}}" wx:key="biliUid"
+      wx:if="{{item.isLive}}"
+      bindtap="onLiveTap" data-roomid="{{item.roomId}}">
+      <view class="flex-row">
+        <view class="cover-wrapper">
+          <image class="live-cover" src="{{item.cover || item.face}}" mode="aspectFill" />
+          <view class="live-badge">直播中</view>
+          <view class="online-count" wx:if="{{item.online > 0}}">{{f.formatOnline(item.online)}}人</view>
+        </view>
+        <view class="live-info flex-1">
+          <view class="flex-row flex-center" bindtap="onVtbTap" data-mid="{{item.biliUid}}" catchtap="onVtbTap">
+            <image class="avatar avatar-sm" src="{{item.face}}" mode="aspectFill" />
+            <text class="vtb-name">{{item.name}}</text>
+          </view>
+          <text class="live-title ellipsis-2">{{item.title}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 未开播 -->
+    <view class="section-header" wx:if="{{f.hasOffline(liveList)}}">
+      <text class="section-title">⚫ 未开播</text>
+    </view>
+    <view class="offline-item" wx:for="{{liveList}}" wx:key="biliUid"
+      wx:if="{{!item.isLive}}">
+      <view class="flex-row flex-center" bindtap="onVtbTap" data-mid="{{item.biliUid}}">
+        <view class="avatar-wrapper">
+          <image class="avatar" src="{{item.face}}" mode="aspectFill" />
+        </view>
+        <view class="offline-info flex-1">
+          <text class="vtb-name">{{item.name}}</text>
+          <text class="offline-hint">未开播</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 直播VTB最新动态 -->
+  <view class="live-dynamics-section" wx:if="{{liveDynamics.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">📺 直播VTB最新动态</text>
+    </view>
+    <view class="live-dynamic-item card" wx:for="{{liveDynamics}}" wx:key="id" bindtap="onVtbTap" data-mid="{{item.authorMid}}">
+      <view class="live-dynamic-header">
+        <image class="avatar avatar-sm" src="{{item.authorFace}}" mode="aspectFill" />
+        <text class="live-dynamic-name">{{item.authorName}}</text>
+        <text class="live-dynamic-time">{{item.pubTime}}</text>
+        <text class="pinned-tag" wx:if="{{item.isPinned}}">置顶</text>
+      </view>
+      <text class="live-dynamic-text" wx:if="{{item.text}}">{{item.text}}</text>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

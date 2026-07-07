@@ -1,0 +1,33 @@
+<view class="dynamic-card" bindtap="onTap">
+  <!-- 头部：作者信息 -->
+  <view class="card-header flex-row flex-center" bindtap="onAuthorTap">
+    <image class="avatar avatar-sm" src="{{dynamic.authorFace}}" mode="aspectFill" />
+    <view class="author-info flex-1">
+      <text class="author-name">{{dynamic.authorName}}</text>
+      <text class="pub-time">{{dynamic.pubTime}}</text>
+    </view>
+  </view>
+
+  <!-- 内容区 -->
+  <view class="card-content" wx:if="{{dynamic.text}}">
+    <text class="dynamic-text">{{dynamic.text}}</text>
+  </view>
+
+  <!-- 图片 -->
+  <view class="card-images" wx:if="{{dynamic.images && dynamic.images.length > 0}}">
+    <image wx:for="{{dynamic.images}}" wx:key="src"
+      class="dynamic-img {{dynamic.images.length === 1 ? 'single' : ''}}"
+      src="{{item}}" mode="aspectFill"
+      bindtap="previewImage" data-src="{{item}}" />
+  </view>
+
+  <!-- 视频 -->
+  <view class="card-video" wx:if="{{dynamic.video}}">
+    <image class="video-cover" src="{{dynamic.video.cover}}" mode="aspectFill" />
+    <view class="play-icon">▶</view>
+    <view class="video-info">
+      <text class="video-title ellipsis-2">{{dynamic.video.title}}</text>
+      <text class="video-duration">{{dynamic.video.duration}}</text>
+    </view>
+  </view>
+</view>

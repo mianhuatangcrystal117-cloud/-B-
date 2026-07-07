@@ -1,0 +1,36 @@
+function countLive(arr) {
+  var count = 0
+  for (var i = 0; i < arr.length; i++) {
+    if (arr[i].isLive) count++
+  }
+  return count
+}
+
+function hasLive(arr) {
+  for (var i = 0; i < arr.length; i++) {
+    if (arr[i].isLive) return true
+  }
+  return false
+}
+
+function hasOffline(arr) {
+  for (var i = 0; i < arr.length; i++) {
+    if (!arr[i].isLive) return true
+  }
+  return false
+}
+
+function formatOnline(num) {
+  if (!num || num <= 0) return ''
+  if (num >= 10000) {
+    return (num / 10000).toFixed(1) + '万'
+  }
+  return '' + num
+}
+
+module.exports = {
+  countLive: countLive,
+  hasLive: hasLive,
+  hasOffline: hasOffline,
+  formatOnline: formatOnline
+}

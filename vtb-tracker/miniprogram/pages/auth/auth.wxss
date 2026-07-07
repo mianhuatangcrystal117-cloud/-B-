@@ -1,0 +1,305 @@
+.login-section {
+  min-height: 80vh;
+}
+
+/* 二维码登录 */
+.qr-header {
+  text-align: center;
+  padding: 60rpx 0 40rpx;
+}
+
+.qr-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+}
+
+.qr-desc {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 12rpx;
+  display: block;
+}
+
+.qr-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  margin: 0 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.06);
+}
+
+.qr-wrap {
+  width: 280rpx;
+  height: 280rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.qr-expired-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.expired-text {
+  font-size: 30rpx;
+  color: #999;
+  font-weight: bold;
+}
+
+.expired-hint {
+  font-size: 22rpx;
+  color: #FB7299;
+  margin-top: 8rpx;
+}
+
+.qr-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid #eee;
+  border-top-color: #FB7299;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.qr-status {
+  display: flex;
+  align-items: center;
+  margin-top: 30rpx;
+  padding: 16rpx 24rpx;
+  border-radius: 40rpx;
+  background: #f8f8f8;
+}
+
+.qr-status.success {
+  background: #f0fff0;
+}
+
+.qr-status.expired {
+  background: #fff8f0;
+}
+
+.qr-status.scanned {
+  background: #f0f5ff;
+}
+
+.status-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #ccc;
+  margin-right: 12rpx;
+}
+
+.status-dot.waiting {
+  background: #FB7299;
+  animation: pulse 1.5s infinite;
+}
+
+.status-dot.scanned {
+  background: #1890ff;
+}
+
+.status-dot.success {
+  background: #52c41a;
+}
+
+.status-dot.expired {
+  background: #faad14;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.status-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.qr-actions {
+  text-align: center;
+  margin-top: 40rpx;
+}
+
+.action-link {
+  color: #FB7299;
+  font-size: 26rpx;
+  padding: 12rpx 24rpx;
+}
+
+/* 步骤说明 */
+.qr-steps {
+  margin: 40rpx 40rpx 0;
+  padding: 30rpx;
+  background: #FAFAFA;
+  border-radius: 16rpx;
+}
+
+.steps-title {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.step-item:last-child {
+  margin-bottom: 0;
+}
+
+.step-num {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #FB7299;
+  color: #fff;
+  font-size: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+}
+
+.step-text {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 手动输入模式 */
+.manual-header {
+  text-align: center;
+  padding: 60rpx 0 40rpx;
+}
+
+.manual-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+}
+
+.manual-desc {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 10rpx;
+  display: block;
+}
+
+.manual-form {
+  margin: 0 20rpx;
+}
+
+.sessdata-input {
+  width: 100%;
+  padding: 24rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  box-sizing: border-box;
+  min-height: 120rpx;
+}
+
+.login-btn {
+  margin-top: 30rpx;
+}
+
+.manual-help {
+  text-align: center;
+  margin-top: 30rpx;
+  color: #FB7299;
+  font-size: 26rpx;
+}
+
+/* 已登录 */
+.user-card {
+  margin: 40rpx 20rpx;
+}
+
+.user-card-inner {
+  display: flex;
+  align-items: center;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.user-info {
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+}
+
+.user-uid {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 6rpx;
+  display: block;
+}
+
+.user-badge {
+  background: #f0fff0;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+.badge-text {
+  font-size: 22rpx;
+  color: #52c41a;
+}
+
+.logged-actions {
+  display: flex;
+  gap: 20rpx;
+  padding: 0 20rpx;
+  margin-top: 20rpx;
+}
+
+.logged-actions .btn-outline,
+.logged-actions .btn-primary {
+  flex: 1;
+}

@@ -1,0 +1,130 @@
+<view class="container">
+  <!-- 用户信息卡 -->
+  <view class="user-card card" wx:if="{{vtbInfo}}">
+    <view class="flex-row flex-center">
+      <image class="avatar avatar-lg" src="{{vtbInfo.face}}" mode="aspectFill" />
+      <view class="user-info flex-1">
+        <text class="user-name">{{vtbInfo.name}}</text>
+        <text class="user-sign ellipsis-2">{{vtbInfo.sign}}</text>
+      </view>
+    </view>
+    <view class="action-row">
+      <button class="btn-primary" bindtap="onFollow">
+        {{isFollowed ? '已关注' : '+ 关注'}}
+      </button>
+      <button class="btn-outline" wx:if="{{liveInfo}}" bindtap="onGoToLive">
+        直播间
+      </button>
+    </view>
+  </view>
+
+  <!-- 直播状态 -->
+  <view class="live-status card" wx:if="{{liveInfo && liveInfo.liveStatus === 1}}">
+    <view class="flex-row flex-center">
+      <view class="live-indicator"></view>
+      <text class="live-text">直播中</text>
+    </view>
+    <text class="live-title">{{liveInfo.title}}</text>
+  </view>
+
+  <!-- Tab切换 -->
+  <view class="tabs">
+    <view class="tab {{activeTab === 'dynamic' ? 'active' : ''}}"
+      bindtap="onTabChange" data-tab="dynamic">动态</view>
+    <view class="tab {{activeTab === 'video' ? 'active' : ''}}"
+      bindtap="onTabChange" data-tab="video">视频</view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 动态列表 -->
+  <view class="content-list" wx:if="{{activeTab === 'dynamic' && !loading}}">
+    <view class="dynamic-item card" wx:for="{{dynamics}}" wx:key="id">
+      <!-- 置顶标识 -->
+      <view class="pinned-tag" wx:if="{{item.isPinned}}">置顶</view>
+
+      <!-- 转发标识 -->
+      <view class="forward-tag" wx:if="{{item.isForward}}">
+        <text>转发了 {{item.origAuthor}} 的动态</text>
+      </view>
+
+      <!-- 转发评论 -->
+      <text class="dynamic-text" wx:if="{{item.text && item.isForward}}">{{item.text}}</text>
+
+      <!-- 转发的原内容 -->
+      <view class="orig-content" wx:if="{{item.isForward}}">
+        <text class="orig-author" wx:if="{{item.origAuthor}}">@{{item.origAuthor}}</text>
+        <text class="orig-text" wx:if="{{item.origText}}">{{item.origText}}</text>
+        <view class="dynamic-images" wx:if="{{item.origImages.length > 0}}">
+          <image wx:for="{{item.origImages}}" wx:for-item="img" wx:key="*this"
+            class="dynamic-img {{item.origImages.length === 1 ? 'single' : 'multi'}}"
+            src="{{img}}" mode="aspectFill" binderror="onImageError" data-src="{{img}}" />
+        </view>
+      </view>
+
+      <!-- 非转发内容 -->
+      <block wx:if="{{!item.isForward}}">
+        <text class="dynamic-text" wx:if="{{item.text}}">{{item.text}}</text>
+        <text class="video-title" wx:if="{{item.videoTitle}}">视频: {{item.videoTitle}}</text>
+        <view class="dynamic-images" wx:if="{{item.images.length > 0}}">
+          <image wx:for="{{item.images}}" wx:for-item="img" wx:key="*this"
+            class="dynamic-img {{item.images.length === 1 ? 'single' : 'multi'}}"
+            src="{{img}}" mode="aspectFill" binderror="onImageError" data-src="{{img}}" />
+        </view>
+        <image class="dynamic-cover" wx:elif="{{item.coverUrl}}" src="{{item.coverUrl}}" mode="widthFix" binderror="onImageError" data-src="{{item.coverUrl}}" />
+      </block>
+
+      <view class="dynamic-footer">
+        <text class="dynamic-time">{{item.pubTime}}</text>
+        <text class="dynamic-link" wx:if="{{item.jumpUrl}}" bindtap="onOpenDynamic" data-url="{{item.jumpUrl}}">查看原文 ›</text>
+      </view>
+    </view>
+    <view class="loading-more" wx:if="{{loadingMore}}">
+      <text>加载更多...</text>
+    </view>
+    <view class="no-more" wx:if="{{!hasMore && dynamics.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+    <view class="empty-state" wx:if="{{dynamics.length === 0}}">
+      <text class="text">暂无动态</text>
+    </view>
+  </view>
+
+  <!-- 视频列表 -->
+  <view class="content-list" wx:if="{{activeTab === 'video' && !loading}}">
+    <view class="video-item card" wx:for="{{videos}}" wx:key="bvid">
+      <image class="video-cover" src="{{item.cover}}" mode="aspectFill" binderror="onImageError" data-src="{{item.cover}}" />
+      <view class="video-info">
+        <text class="video-title ellipsis-2">{{item.title}}</text>
+        <view class="video-meta">
+          <text>播放: {{item.play}}</text>
+          <text>{{item.duration}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{videos.length === 0}}">
+      <text class="text">暂无视频</text>
+    </view>
+  </view>
+</view>
+
+<!-- 跳转弹窗 -->
+<view class="modal-mask" wx:if="{{showLinkModal}}" bindtap="onCloseLinkModal">
+  <view class="modal-content" catchtap="">
+    <view class="modal-title">查看动态</view>
+    <view class="modal-body">
+      <button class="modal-btn bilibili-btn" bindtap="onOpenInBilibili">
+        <text class="btn-icon">📺</text>
+        <text>在哔哩哔哩中打开</text>
+      </button>
+      <button class="modal-btn copy-btn" bindtap="onCopyLink">
+        <text class="btn-icon">📋</text>
+        <text>复制链接</text>
+      </button>
+    </view>
+    <view class="modal-cancel" bindtap="onCloseLinkModal">取消</view>
+  </view>
+</view>

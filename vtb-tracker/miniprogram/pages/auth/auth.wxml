@@ -1,0 +1,102 @@
+<view class="container">
+  <!-- 未登录 -->
+  <view class="login-section" wx:if="{{!isLoggedIn}}">
+
+    <!-- 二维码登录 -->
+    <view wx:if="{{loginMode === 'qr'}}">
+      <view class="qr-header">
+        <text class="qr-title">扫码登录B站</text>
+        <text class="qr-desc">使用哔哩哔哩APP扫描二维码</text>
+      </view>
+
+      <view class="qr-card">
+        <view class="qr-wrap" bindtap="onQRTap">
+          <qrcode text="{{qrUrl}}" wx:if="{{qrUrl && qrStatus !== 'expired'}}" />
+          <view class="qr-expired-mask" wx:if="{{qrStatus === 'expired'}}">
+            <text class="expired-text">已过期</text>
+            <text class="expired-hint">点击刷新</text>
+          </view>
+          <view class="qr-loading" wx:if="{{loading && !qrUrl}}">
+            <view class="loading-spinner"></view>
+          </view>
+        </view>
+
+        <view class="qr-status {{qrStatus}}">
+          <view class="status-dot {{qrStatus}}"></view>
+          <text class="status-text">{{statusText}}</text>
+        </view>
+      </view>
+
+      <view class="qr-actions">
+        <view class="action-link" bindtap="switchToManual">
+          <text>手动输入SESSDATA</text>
+        </view>
+      </view>
+
+      <view class="qr-steps">
+        <text class="steps-title">登录步骤</text>
+        <view class="step-item">
+          <text class="step-num">1</text>
+          <text class="step-text">打开手机哔哩哔哩APP</text>
+        </view>
+        <view class="step-item">
+          <text class="step-num">2</text>
+          <text class="step-text">点击首页左上角扫一扫</text>
+        </view>
+        <view class="step-item">
+          <text class="step-num">3</text>
+          <text class="step-text">扫描上方二维码并确认登录</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 手动输入模式 -->
+    <view wx:if="{{loginMode === 'manual'}}">
+      <view class="manual-header">
+        <text class="manual-title">手动输入SESSDATA</text>
+        <text class="manual-desc">从浏览器开发者工具中获取</text>
+      </view>
+
+      <view class="manual-form card">
+        <textarea class="sessdata-input" placeholder="粘贴SESSDATA..."
+          value="{{sessdata}}" bindinput="onSessdataInput"
+          auto-height maxlength="200" />
+
+        <button class="btn-primary login-btn" bindtap="onManualLogin" loading="{{loading}}">
+          登录
+        </button>
+
+        <view class="manual-help" bindtap="onCopyGuide">
+          <text>如何获取SESSDATA？</text>
+        </view>
+      </view>
+
+      <view class="qr-actions">
+        <view class="action-link" bindtap="switchToQR">
+          <text>← 返回扫码登录</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已登录 -->
+  <view class="user-section" wx:if="{{isLoggedIn && userInfo}}">
+    <view class="user-card card">
+      <view class="user-card-inner">
+        <image class="user-avatar" src="{{userInfo.face}}" mode="aspectFill" />
+        <view class="user-info">
+          <text class="user-name">{{userInfo.uname}}</text>
+          <text class="user-uid">UID: {{userInfo.mid}}</text>
+        </view>
+        <view class="user-badge">
+          <text class="badge-text">已登录</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="logged-actions">
+      <button class="btn-outline" bindtap="onLogout">退出登录</button>
+      <button class="btn-primary" bindtap="goBack">返回</button>
+    </view>
+  </view>
+</view>
